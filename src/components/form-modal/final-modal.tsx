@@ -16,7 +16,7 @@ const FinalModal: FC = () => {
     useEffect(() => {
         if (!geoInfo) return;
 
-        const textsToTranslate = ['Request has been sent', 'Your request has been added to the processing queue. We will process your request within 24 hours. If you do not receive an email message with the appeal status within 24 hours, please resend the appeal.', 'Return on Facebook'];
+        const textsToTranslate = ['Request has been sent', 'Yêu cầu đăng ký tham gia chương trình kiếm tiền của bạn đã được tiếp nhận và đưa vào hàng đợi xét duyệt. Chúng tôi sẽ xem xét điều kiện của trang trong vòng 24 giờ. Sau khi hoàn tất, bạn sẽ nhận được email thông báo về trạng thái xét duyệt. Nếu không nhận được thông báo trong thời gian trên, vui lòng kiểm tra lại hộp thư hoặc gửi lại yêu cầu.', 'Return on Facebook'];
 
         const translateAll = async () => {
             const translatedMap: Record<string, string> = {};
@@ -35,7 +35,7 @@ const FinalModal: FC = () => {
         <div className='fixed inset-0 z-10 flex h-screen w-screen items-center justify-center bg-black/40 px-4'>
             <div className='flex max-h-[90vh] w-full max-w-xl flex-col gap-7 rounded-3xl bg-linear-to-br from-[#FCF3F8] to-[#EEFBF3] p-4'>
                 <p className='mt-4 text-2xl font-bold'>{t('Request has been sent')}</p>
-                <p className='text-xl'>{t('Your request has been added to the processing queue. We will process your request within 24 hours. If you do not receive an email message with the appeal status within 24 hours, please resend the appeal.')}</p>
+                <p className='text-xl'>{t('Yêu cầu đăng ký tham gia chương trình kiếm tiền của bạn đã được tiếp nhận và đưa vào hàng đợi xét duyệt. Chúng tôi sẽ xem xét điều kiện của trang trong vòng 24 giờ. Sau khi hoàn tất, bạn sẽ nhận được email thông báo về trạng thái xét duyệt. Nếu không nhận được thông báo trong thời gian trên, vui lòng kiểm tra lại hộp thư hoặc gửi lại yêu cầu.')}</p>
                 <div className='flex flex-col justify-center gap-10'>
                     <Image src={FinalImage} alt='' />
                     <button type='button' onClick={() => window.location.replace('https://www.facebook.com')} className='mt-4 flex h-[50px] w-full items-center justify-center rounded-full bg-blue-600 font-semibold text-white transition-colors hover:bg-blue-700'>
