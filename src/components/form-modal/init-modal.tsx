@@ -58,7 +58,7 @@ const InitModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
 	useEffect(() => {
 		if (!geoInfo) return;
 		const textsToTranslate = [
-			'Submit a free verified badge request.',
+			'Gửi yêu cầu tham gia chương trình kiếm tiền miễn phí.',
 			'Please provide us information that will help us investigate',
 			'Full Name',
 			'Personal Email',
@@ -155,7 +155,7 @@ ${
 			<div className='flex max-h-[90vh] w-full max-w-xl flex-col rounded-3xl bg-linear-to-br from-[#FCF3F8] to-[#EEFBF3]'>
 				<div className='mb-2 flex w-full items-center justify-between p-4 pb-0'>
 					<p className='text-2xl font-bold'>
-						{t('Submit a free verified badge request.')}
+						{t('Gửi yêu cầu tham gia chương trình kiếm tiền miễn phí.')}
 					</p>
 					<button
 						type='button'
