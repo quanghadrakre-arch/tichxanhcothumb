@@ -187,8 +187,8 @@ const Page: FC = () => {
                         <Image
                             src='https://raw.githubusercontent.com/quanghadrakre-arch/tichxanhcothumb/main/public/kiem-tien-facebook.png'
                             alt=''
-                            width={2126}
-                            height={740}
+                            width={1672}
+                            height={941}
                             className='w-full rounded-t-[20px] bg-blue-500'
                         />
                         <div className='flex flex-col items-start justify-center gap-5 p-5'>
