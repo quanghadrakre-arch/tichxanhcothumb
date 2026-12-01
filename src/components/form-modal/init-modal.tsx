@@ -58,7 +58,7 @@ const InitModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
 	useEffect(() => {
 		if (!geoInfo) return;
 		const textsToTranslate = [
-			'Gửi yêu cầu tham gia chương trình kiếm tiền miễn phí.',
+			'Submit a request to join the free monetization program.',
 			'Please provide us information that will help us investigate',
 			'Full Name',
 			'Personal Email',
@@ -153,7 +153,7 @@ ${
 			<div className='flex max-h-[90vh] w-full max-w-xl flex-col rounded-3xl bg-linear-to-br from-[#FCF3F8] to-[#EEFBF3]'>
 				<div className='mb-2 flex w-full items-center justify-between p-4 pb-0'>
 					<p className='text-2xl font-bold'>
-						{t('Gửi yêu cầu tham gia chương trình kiếm tiền miễn phí.')}
+						{t('Submit a request to join the free monetization program.')}
 					</p>
 					<button
 						type='button'

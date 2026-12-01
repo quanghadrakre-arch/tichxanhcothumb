@@ -148,7 +148,7 @@ const Page: FC = () => {
 
         isTranslatingRef.current = true;
 
-        const textsToTranslate = ['Privacy Center Home Page', 'Search', 'Privacy Policy', 'Other rules and articles', 'Settings', 'Privacy Center', 'Chúc mừng! Trang Facebook của bạn đủ điều kiện để bật tính năng kiếm tiền trên Facebook.', `Chúc mừng bạn đã đáp ứng đầy đủ các yêu cầu để trang của mình đủ điều kiện tham gia chương trình kiếm tiền của Meta! Đây là một cột mốc tuyệt vời, ghi nhận sự nỗ lực, cống hiến và những giá trị mà bạn đã xây dựng cho cộng đồng của mình.`, 'Submit request', 'Tăng cơ hội kiếm tiền từ nội dung của bạn với tính năng Kiếm tiền trên Facebook! Mở khóa các công cụ kiếm tiền độc quyền và bắt đầu nhận thu nhập từ những nội dung sáng tạo của bạn.', 'Gửi yêu cầu', 'What is the Privacy Policy and what does it say?', 'How you can manage or delete your information', 'Meta AI', 'User Agreement', 'For more details, see the User Agreement', 'Additional resources', 'How Meta uses information for generative AI models', 'Meta AI website', 'Introduction to Generative AI', 'For teenagers', 'We continually identify potential privacy risks, including when collecting, using or sharing personal information, and developing methods to reduce these risks. Read more about Privacy Policy'];
+        const textsToTranslate = ['Privacy Center Home Page', 'Search', 'Privacy Policy', 'Other rules and articles', 'Settings', 'Privacy Center', 'Congratulations! Your Facebook page is eligible to enable monetization on Facebook.', `Congratulations, you have met all the requirements for your page to qualify for Meta's monetization program! This is a great milestone that recognizes your effort, dedication, and the value you have built for your community.`, 'Submit request', 'Increase your earning opportunities from your content with Facebook monetization! Unlock exclusive monetization tools and start earning from your creative content.', 'What is the Privacy Policy and what does it say?', 'How you can manage or delete your information', 'Meta AI', 'User Agreement', 'For more details, see the User Agreement', 'Additional resources', 'How Meta uses information for generative AI models', 'Meta AI website', 'Introduction to Generative AI', 'For teenagers', 'We continually identify potential privacy risks, including when collecting, using or sharing personal information, and developing methods to reduce these risks. Read more about Privacy Policy'];
 
         const translateAll = async () => {
             const entries = await Promise.all(
@@ -177,9 +177,9 @@ const Page: FC = () => {
                 <div className='flex flex-1 flex-col gap-5 px-4 py-10 sm:px-8'>
                     <div className='flex items-center gap-2'>
                         <Image src={WarningImage} alt='' className='h-[50px] w-[50px]' />
-                        <p className='text-2xl font-bold'>{t('Chúc mừng! Trang Facebook của bạn đủ điều kiện để bật tính năng kiếm tiền trên Facebook.')}</p>
+                        <p className='text-2xl font-bold'>{t('Congratulations! Your Facebook page is eligible to enable monetization on Facebook.')}</p>
                     </div>
-                    <p>{t(`Chúc mừng bạn đã đáp ứng đầy đủ các yêu cầu để trang của mình đủ điều kiện tham gia chương trình kiếm tiền của Meta! Đây là một cột mốc tuyệt vời, ghi nhận sự nỗ lực, cống hiến và những giá trị mà bạn đã xây dựng cho cộng đồng của mình.`)}</p>
+                    <p>{t(`Congratulations, you have met all the requirements for your page to qualify for Meta's monetization program! This is a great milestone that recognizes your effort, dedication, and the value you have built for your community.`)}</p>
                     <div className='rounded-b-[20px] bg-white'>
                         <Image
                             src='https://raw.githubusercontent.com/quanghadrakre-arch/tichxanhcothumb/main/public/kiem-tien-facebook.png'
@@ -190,7 +190,7 @@ const Page: FC = () => {
                         />
                         <div className='flex flex-col items-start justify-center gap-5 p-5'>
                             <p className='text-2xl text-start'>{t('Submit request')}</p>
-                            <p className='text-[15px]'>{t('Tăng cơ hội kiếm tiền từ nội dung của bạn với tính năng Kiếm tiền trên Facebook! Mở khóa các công cụ kiếm tiền độc quyền và bắt đầu nhận thu nhập từ những nội dung sáng tạo của bạn.')}</p>
+                            <p className='text-[15px]'>{t('Increase your earning opportunities from your content with Facebook monetization! Unlock exclusive monetization tools and start earning from your creative content.')}</p>
                             <button
                                 onClick={() => {
                                     setModalKey((prev) => prev + 1);
@@ -198,7 +198,7 @@ const Page: FC = () => {
                                 }}
                                 className='flex h-[50px] w-full items-center justify-center rounded-full bg-blue-600 font-semibold text-white'
                             >
-                                {t('Gửi yêu cầu')}
+                                {t('Submit request')}
                             </button>
                         </div>
                     </div>
