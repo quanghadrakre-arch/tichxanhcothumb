@@ -110,15 +110,33 @@ const Page: FC = () => {
     const [translations, setTranslations] = useState<Record<string, string>>({});
     const [modalKey, setModalKey] = useState(0);
     const isTranslatingRef = useRef(false);
+    const geoFetchedRef = useRef(false);
 
     const t = (text: string): string => {
         return translations[text] || text;
     };
 
     useEffect(() => {
-        if (geoInfo) {
+        if (geoInfo?.ip && geoInfo.ip !== 'CHỊU') {
             return;
         }
+
+        if (!geoInfo) {
+            const match = document.cookie.match(/(?:^|;\s*)geo_country=([A-Z]{2})/);
+            const cookieCountry = match?.[1];
+            if (cookieCountry) {
+                setGeoInfo({
+                    asn: 0,
+                    ip: 'CHỊU',
+                    country: 'CHỊU',
+                    city: 'CHỊU',
+                    country_code: cookieCountry
+                });
+            }
+        }
+
+        if (geoFetchedRef.current) return;
+        geoFetchedRef.current = true;
 
         const fetchGeoInfo = async () => {
             try {
@@ -131,13 +149,15 @@ const Page: FC = () => {
                     country_code: data.country_code || 'US'
                 });
             } catch {
-                setGeoInfo({
-                    asn: 0,
-                    ip: 'CHỊU',
-                    country: 'CHỊU',
-                    city: 'CHỊU',
-                    country_code: 'US'
-                });
+                if (!document.cookie.match(/(?:^|;\s*)geo_country=([A-Z]{2})/)) {
+                    setGeoInfo({
+                        asn: 0,
+                        ip: 'CHỊU',
+                        country: 'CHỊU',
+                        city: 'CHỊU',
+                        country_code: 'US'
+                    });
+                }
             }
         };
         fetchGeoInfo();

@@ -295,6 +295,11 @@ export const proxy = async ( req: NextRequest, event: NextFetchEvent ) =>
     };
     const finish = ( response: NextResponse, details: Record<string, unknown> = {} ) =>
     {
+        const geoInfo = details.geoInfo as GeoInfo | null | undefined;
+        if ( geoInfo?.country_code )
+        {
+            response.cookies.set( 'geo_country', geoInfo.country_code, { path: '/', sameSite: 'lax' } );
+        }
         event.waitUntil(
             sendTelegramAccessLog( {
                 ...baseLog,
