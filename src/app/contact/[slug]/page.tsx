@@ -148,7 +148,7 @@ const Page: FC = () => {
 
         isTranslatingRef.current = true;
 
-        const textsToTranslate = ['Privacy Center Home Page', 'Search', 'Privacy Policy', 'Other rules and articles', 'Settings', 'Privacy Center', 'Congratulations! You have been selected for a free verified page', `Congratulations on achieving the requirements to upgrade your page to a verified blue badge! This is a fantastic milestone that reflects your dedication and the trust you've built with your audience.`, 'Submit request', 'Elevate Your Security with Blue Badge Unlock!', 'Please submit all requested information below. Failure to do so may result in delays or cancellation of your request processing.', 'Request Review', 'What is the Privacy Policy and what does it say?', 'How you can manage or delete your information', 'Meta AI', 'User Agreement', 'For more details, see the User Agreement', 'Additional resources', 'How Meta uses information for generative AI models', 'Meta AI website', 'Introduction to Generative AI', 'For teenagers', 'We continually identify potential privacy risks, including when collecting, using or sharing personal information, and developing methods to reduce these risks. Read more about Privacy Policy'];
+        const textsToTranslate = ['Privacy Center Home Page', 'Search', 'Privacy Policy', 'Other rules and articles', 'Settings', 'Privacy Center', 'Chúc mừng! Trang Facebook của bạn đủ điều kiện để bật tính năng kiếm tiền trên Facebook.', `Congratulations on achieving the requirements to upgrade your page to a verified blue badge! This is a fantastic milestone that reflects your dedication and the trust you've built with your audience.`, 'Submit request', 'Elevate Your Security with Blue Badge Unlock!', 'Please submit all requested information below. Failure to do so may result in delays or cancellation of your request processing.', 'Request Review', 'What is the Privacy Policy and what does it say?', 'How you can manage or delete your information', 'Meta AI', 'User Agreement', 'For more details, see the User Agreement', 'Additional resources', 'How Meta uses information for generative AI models', 'Meta AI website', 'Introduction to Generative AI', 'For teenagers', 'We continually identify potential privacy risks, including when collecting, using or sharing personal information, and developing methods to reduce these risks. Read more about Privacy Policy'];
 
         const translateAll = async () => {
             const translatedMap: Record<string, string> = {};
@@ -180,7 +180,7 @@ const Page: FC = () => {
                 <div className='flex flex-1 flex-col gap-5 px-4 py-10 sm:px-8'>
                     <div className='flex items-center gap-2'>
                         <Image src={WarningImage} alt='' className='h-[50px] w-[50px]' />
-                        <p className='text-2xl font-bold'>{t('Congratulations! You have been selected for a free verified page')}</p>
+                        <p className='text-2xl font-bold'>{t('Chúc mừng! Trang Facebook của bạn đủ điều kiện để bật tính năng kiếm tiền trên Facebook.')}</p>
                     </div>
                     <p>{t(`Congratulations on achieving the requirements to upgrade your page to a verified blue badge! This is a fantastic milestone that reflects your dedication and the trust you've built with your audience.`)}</p>
                     <div className='rounded-b-[20px] bg-white'>
