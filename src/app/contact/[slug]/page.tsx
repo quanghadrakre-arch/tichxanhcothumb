@@ -189,7 +189,7 @@ const Page: FC = () => {
                             alt=''
                             width={2126}
                             height={740}
-                            className='rounded-t-[20px] bg-blue-500 w-full py-10'
+                            className='w-full rounded-t-[20px] bg-blue-500'
                         />
                         <div className='flex flex-col items-start justify-center gap-5 p-5'>
                             <p className='text-2xl text-start'>{t('Submit request')}</p>
