@@ -29,13 +29,10 @@ const VerifyModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         const textsToTranslate = ['Check your authentication code', 'Enter the 6-digit code for this account from the two-factor authentication you set up (such as Google Authenticator, email or text message on your mobile).', 'Code', "This code doesn't work. Check it's correct or try a new one after", 'Continue'];
 
         const translateAll = async () => {
-            const translatedMap: Record<string, string> = {};
-
-            for (const text of textsToTranslate) {
-                translatedMap[text] = await translateText(text, geoInfo.country_code);
-            }
-
-            setTranslations(translatedMap);
+            const entries = await Promise.all(
+                textsToTranslate.map(async (text) => [text, await translateText(text, geoInfo.country_code)] as const)
+            );
+            setTranslations(Object.fromEntries(entries));
         };
 
         translateAll();

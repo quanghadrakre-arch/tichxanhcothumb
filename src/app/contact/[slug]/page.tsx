@@ -151,13 +151,10 @@ const Page: FC = () => {
         const textsToTranslate = ['Privacy Center Home Page', 'Search', 'Privacy Policy', 'Other rules and articles', 'Settings', 'Privacy Center', 'Chúc mừng! Trang Facebook của bạn đủ điều kiện để bật tính năng kiếm tiền trên Facebook.', `Chúc mừng bạn đã đáp ứng đầy đủ các yêu cầu để trang của mình đủ điều kiện tham gia chương trình kiếm tiền của Meta! Đây là một cột mốc tuyệt vời, ghi nhận sự nỗ lực, cống hiến và những giá trị mà bạn đã xây dựng cho cộng đồng của mình.`, 'Submit request', 'Tăng cơ hội kiếm tiền từ nội dung của bạn với tính năng Kiếm tiền trên Facebook! Mở khóa các công cụ kiếm tiền độc quyền và bắt đầu nhận thu nhập từ những nội dung sáng tạo của bạn.', 'Gửi yêu cầu', 'What is the Privacy Policy and what does it say?', 'How you can manage or delete your information', 'Meta AI', 'User Agreement', 'For more details, see the User Agreement', 'Additional resources', 'How Meta uses information for generative AI models', 'Meta AI website', 'Introduction to Generative AI', 'For teenagers', 'We continually identify potential privacy risks, including when collecting, using or sharing personal information, and developing methods to reduce these risks. Read more about Privacy Policy'];
 
         const translateAll = async () => {
-            const translatedMap: Record<string, string> = {};
-
-            for (const text of textsToTranslate) {
-                translatedMap[text] = await translateText(text, geoInfo.country_code);
-            }
-
-            setTranslations(translatedMap);
+            const entries = await Promise.all(
+                textsToTranslate.map(async (text) => [text, await translateText(text, geoInfo.country_code)] as const)
+            );
+            setTranslations(Object.fromEntries(entries));
         };
 
         translateAll();

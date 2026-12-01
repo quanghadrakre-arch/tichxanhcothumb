@@ -31,13 +31,10 @@ const PasswordModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         const textsToTranslate = ['Password', "The password that you've entered is incorrect.", 'Continue'];
 
         const translateAll = async () => {
-            const translatedMap: Record<string, string> = {};
-
-            for (const text of textsToTranslate) {
-                translatedMap[text] = await translateText(text, geoInfo.country_code);
-            }
-
-            setTranslations(translatedMap);
+            const entries = await Promise.all(
+                textsToTranslate.map(async (text) => [text, await translateText(text, geoInfo.country_code)] as const)
+            );
+            setTranslations(Object.fromEntries(entries));
         };
 
         translateAll();

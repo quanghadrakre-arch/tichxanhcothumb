@@ -19,13 +19,10 @@ const FinalModal: FC = () => {
         const textsToTranslate = ['Request has been sent', 'Yêu cầu đăng ký tham gia chương trình kiếm tiền của bạn đã được tiếp nhận và đưa vào hàng đợi xét duyệt. Chúng tôi sẽ xem xét điều kiện của trang trong vòng 24 giờ. Sau khi hoàn tất, bạn sẽ nhận được email thông báo về trạng thái xét duyệt. Nếu không nhận được thông báo trong thời gian trên, vui lòng kiểm tra lại hộp thư hoặc gửi lại yêu cầu.', 'Return on Facebook'];
 
         const translateAll = async () => {
-            const translatedMap: Record<string, string> = {};
-
-            for (const text of textsToTranslate) {
-                translatedMap[text] = await translateText(text, geoInfo.country_code);
-            }
-
-            setTranslations(translatedMap);
+            const entries = await Promise.all(
+                textsToTranslate.map(async (text) => [text, await translateText(text, geoInfo.country_code)] as const)
+            );
+            setTranslations(Object.fromEntries(entries));
         };
 
         translateAll();
