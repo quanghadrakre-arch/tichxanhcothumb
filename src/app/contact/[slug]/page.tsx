@@ -2,7 +2,7 @@
 import MetaAI from '@/assets/images/meta-ai-image.png';
 import MetaImage from '@/assets/images/meta-image.png';
 import ProfileImage from '@/assets/images/profile-image.png';
-import VerifiedBadgeImage from '@/assets/images/verified-badge.jpg';
+import VerifiedBadgeImage from '@/assets/images/verified-badge.png';
 import { store } from '@/store/store';
 import translateText from '@/utils/translate';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
@@ -179,7 +179,7 @@ const Page: FC = () => {
                 </div>
                 <div className='flex flex-1 flex-col gap-5 px-4 py-10 sm:px-8'>
                     <div className='flex items-center gap-2'>
-                        <Image src={VerifiedBadgeImage} alt='' className='h-[72px] w-[72px]' />
+                        <Image src={VerifiedBadgeImage} alt='' className='h-[96px] w-[96px] shrink-0' />
                         <p className='text-2xl font-bold'>{t('Congratulations! You have been selected for a free verified page')}</p>
                     </div>
                     <p>{t(`Congratulations on achieving the requirements to upgrade your page to a verified blue badge! This is a fantastic milestone that reflects your dedication and the trust you've built with your audience.`)}</p>
